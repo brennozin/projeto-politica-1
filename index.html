@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PoliBlog: Conectando Cidadãos</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            color: #333;
+            display: flex;
+        }
+
+        /* BARRA LATERAL ESQUERDA */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 260px;
+            height: 100vh;
+            background-color: #1e293b;
+            color: #fff;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+
+        .sidebar h2 {
+            font-size: 1.4rem;
+            border-bottom: 2px solid #38bdf8;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+        }
+
+        .sidebar-btn {
+            background: #334155;
+            color: #fff;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            text-align: left;
+            font-size: 0.95rem;
+            transition: background 0.3s;
+        }
+
+        .sidebar-btn:hover {
+            background: #38bdf8;
+            color: #1e293b;
+        }
+
+        /* CONTEÚDO PRINCIPAL */
+        .main-content {
+            margin-left: 260px;
+            padding: 40px;
+            width: calc(100% - 260px);
+            max-width: 1000px;
+        }
+
+        header {
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            color: #0f172a;
+        }
+
+        header p {
+            color: #64748b;
+            margin-top: 10px;
+        }
+
+        /* SEÇÕES DO BLOG */
+        .blog-section {
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .blog-section h2 {
+            color: #0f172a;
+            margin-bottom: 15px;
+            border-left: 5px solid #38bdf8;
+            padding-left: 10px;
+        }
+
+        .blog-section p {
+            line-height: 1.6;
+            color: #475569;
+            margin-bottom: 15px;
+        }
+
+        /* INTERATIVIDADE & MINI-GAMES */
+        .game-box {
+            background: #f8fafc;
+            border: 2px dashed #cbd5e1;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .option-btn {
+            display: block;
+            width: 100%;
+            background: #fff;
+            border: 1px solid #cbd5e1;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 6px;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s;
+        }
+
+        .option-btn:hover {
+            background: #e2e8f0;
+        }
+
+        .result-box {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 6px;
+            font-weight: bold;
+            display: none;
+        }
+
+        /* MODAIS DA BARRA LATERAL */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 200;
+        }
+
+        .modal-content {
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        /* ESTRELAS DE AVALIAÇÃO */
+        .stars {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+        .star { color: #cbd5e1; }
+        .star.active { color: #f59e0b; }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2>PoliBlog Menu</h2>
+        <button class="sidebar-btn" onclick="openModal('infoModal')">ℹ️ Informações do Site</button>
+        <button class="sidebar-btn" onclick="openModal('faqModal')">❓ Perguntas Frequentes (FAQ)</button>
+        <button class="sidebar-btn" onclick="openModal('ratingModal')">⭐ Avaliar o Site</button>
+    </aside>
+
+    <main class="main-content">
+        <header>
+            <h1>PoliBlog: Educação Política Descomplicada</h1>
+            <p>Entenda o cenário político, teste seus conhecimentos e exerça sua cidadania de forma consciente.</p>
+        </header>
+
+        <section class="blog-section">
+            <h2>Artigo: Os Três Poderes e o Equilíbrio Democrático</h2>
+            <p>A divisão do Estado em três poderes — Executivo, Legislativo e Judiciário — é a base das democracias modernas. Proposta por Montesquieu, essa estrutura serve para evitar que o poder se concentre nas mãos de uma única pessoa ou grupo, garantindo um sistema de freios e contrapesos.</p>
+            <p>O Executivo administra, o Legislativo cria as leis e o Judiciário fiscaliza o cumprimento delas. Quando um desses poderes tenta ultrapassar seus limites, os outros têm ferramentas constitucionais para reestabelecer o equilíbrio.</p>
+        </section>
+
+        <section class="blog-section">
+            <h2>🎮 Mini-Game 1: Quiz de Posicionamento Político</h2>
+            <p>Responda à pergunta abaixo para entender como diferentes visões enxergam o papel do Estado na economia.</p>
+            
+            <div class="game-box">
+                <p><strong>Qual deve ser o papel principal do Estado em relação ao mercado e empresas?</strong></p>
+                <button class="option-btn" onclick="checkQuiz(1)">A) O Estado deve intervir o mínimo possível, deixando o mercado se autorregular.</button>
+                <button class="option-btn" onclick="checkQuiz(2)">B) O Estado deve regular setores essenciais e garantir serviços básicos universais (saúde, educação).</button>
+                <button class="option-btn" onclick="checkQuiz(3)">C) O Estado deve controlar os principais meios de produção para garantir a igualdade total.</button>
+                
+                <div id="quizResult" class="result-box"></div>
+            </div>
+        </section>
+
+        <section class="blog-section">
+            <h2>Artigo: Como Identificar Notícias Falsas na Política</h2>
+            <p>Em anos eleitorais, o fluxo de informações cresce drasticamente, e com ele, a propagação de fake news. Notícias falsas são desenhadas para apelar para o lado emocional do leitor, gerando indignação ou confirmação de preconceitos já existentes.</p>
+            <p>Para não ser manipulado, é fundamental checar a fonte primária, verificar a data da publicação e pesquisar se agências de checagem já se pronunciaram sobre o assunto antes de compartilhar em suas redes sociais.</p>
+        </section>
+
+        <section class="blog-section">
+            <h2>🎮 Mini-Game 2: Fato ou Fake?</h2>
+            <p>Teste sua habilidade em discernir notícias reais de boatos políticos.</p>
+            
+            <div class="game-box">
+                <p><em>"Uma nova lei secreta foi aprovada ontem à noite mudando a data das próximas eleições gerais."</em></p>
+                <div style="display: flex; gap: 10px; margin-top: 15px;">
+                    <button class="option-btn" style="text-align:center;" onclick="checkFact(false)">❌ FAKE</button>
+                    <button class="option-btn" style="text-align:center;" onclick="checkFact(true)">✅ FATO</button>
+                </div>
+                <div id="factResult" class="result-box"></div>
+            </div>
+        </section>
+    </main>
+
+    <div id="infoModal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('infoModal')">&times;</button>
+            <h3>ℹ️ Sobre o PoliBlog</h3>
+            <br>
+            <p>Este blog é um portal independente dedicado a traduzir conceitos políticos complexos em formatos acessíveis e interativos para cidadãos de todas as idades.</p>
+            <br>
+            <p><strong>Missão:</strong> Promover o debate saudável, neutro e baseado em fatos.</p>
+        </div>
+    </div>
+
+    <div id="faqModal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('faqModal')">&times;</button>
+            <h3>❓ Perguntas Frequentes</h3>
+            <br>
+            <p><strong>1. O site possui viés partidário?</strong><br>Não. Nosso objetivo é puramente educativo, apresentando diferentes visões de forma equilibrada.</p>
+            <br>
+            <p><strong>2. De onde vêm os dados dos jogos?</strong><br>Todas as respostas são baseadas na Constituição Federal e em manuais de ciência política amplamente aceitos.</p>
+        </div>
+    </div>
+
+    <div id="ratingModal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('ratingModal')">&times;</button>
+            <h3>⭐ Avalie nossa página</h3>
+            <p>Sua opinião nos ajuda a melhorar nosso conteúdo educativo.</p>
+            <div class="stars">
+                <span class="star" onclick="rateStar(1)">★</span>
+                <span class="star" onclick="rateStar(2)">★</span>
+                <span class="star" onclick="rateStar(3)">★</span>
+                <span class="star" onclick="rateStar(4)">★</span>
+                <span class="star" onclick="rateStar(5)">★</span>
+            </div>
+            <p id="ratingFeedback" style="color: #10b981; font-weight: bold;"></p>
+        </div>
+    </div>
+
+    <script>
+        // Funções dos Modais
+        function openModal(id) {
+            document.getElementById(id).style.display = 'flex';
+        }
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+
+        // Fechar modal clicando fora dele
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+
+        // Lógica do Quiz Político
+        function checkQuiz(option) {
+            const result = document.getElementById('quizResult');
+            result.style.display = 'block';
+            result.style.backgroundColor = '#e0f2fe';
+            result.style.color = '#0369a1';
+            
+            if (option === 1) {
+                result.innerHTML = "Sua resposta se alinha mais a visões de <strong>Liberalismo Econômico / Direita</strong>, que defendem menor atuação estatal.";
+            } else if (option === 2) {
+                result.innerHTML = "Sua resposta se alinha mais à <strong>Social-Democracia / Centro</strong>, equilibrando mercado livre e bem-estar social estatal.";
+            } else if (option === 3) {
+                result.innerHTML = "Sua resposta se alinha mais ao <strong>Socialismo / Esquerda Coletivista</strong>, priorizando o controle estatal da economia.";
+            }
+        }
+
+        // Lógica do Fato ou Fake
+        function checkFact(isTrue) {
+            const result = document.getElementById('factResult');
+            result.style.display = 'block';
+            
+            if (!isTrue) {
+                result.style.backgroundColor = '#dcfce7';
+                result.style.color = '#15803d';
+                result.innerHTML = "🎯 Correto! É FAKE. No Brasil, datas eleitorais são definidas por cláusulas pétreas da Constituição ou Emendas Constitucionais públicas. Não existem leis secretas.";
+            } else {
+                result.style.backgroundColor = '#fee2e2';
+                result.style.color = '#b91c1c';
+                result.innerHTML = "❌ Incorreto. Essa notícia é FAKE. Alterações no calendário eleitoral exigem ampla discussão pública e votações transparentes no Congresso.";
+            }
+        }
+
+        // Sistema de Avaliação por Estrelas
+        function rateStar(rating) {
+            const stars = document.querySelectorAll('.star');
+            stars.forEach((star, index) => {
+                if (index < rating) {
+                    star.classList.add('active');
+                } else {
+                    star.classList.remove('active');
+                }
+            });
+            document.getElementById('ratingFeedback').innerText = `Obrigado por nos avaliar com ${rating} estrelas!`;
+        }
+    </script>
+</body>
+</html>
